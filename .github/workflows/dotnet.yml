@@ -16,7 +16,7 @@ jobs:
     name: .NET
     runs-on: ubuntu-latest
     env:
-      solutionPath: ./Source/Disposal.Interfaces.sln
+      solutionPath: ./Source/Disposal.Interfaces.slnx
       versioningProjectPath: ./Source/Disposal.Interfaces/Disposal.Interfaces.csproj
       repository: 'https://sundew-dev:${{ secrets.SUNDEW_DEV_TOKEN }}@github.com/sundews/Disposal.Interfaces.git'
       source: 'https://api.nuget.org/v3/index.json'
