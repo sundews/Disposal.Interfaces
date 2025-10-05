@@ -20,7 +20,7 @@ public interface IDisposalReporter
     /// <param name="source">The source.</param>
     /// <param name="disposable">The disposable.</param>
     void Disposed(object source, IDisposable disposable);
-#if NETSTANDARD2_0_OR_GREATER
+#if NETSTANDARD2_0_OR_GREATER || NETCOREAPP3_0_OR_GREATER
     /// <summary>
     /// Called when an async disposable has been disposed.
     /// </summary>
