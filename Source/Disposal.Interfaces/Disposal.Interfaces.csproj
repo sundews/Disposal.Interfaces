@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFrameworks>netstandard1.0;netstandard2.0;netstandard2.1;net6.0;net7.0;net8.0;net11.0</TargetFrameworks>
+    <TargetFrameworks>netstandard1.0;netstandard2.0;netstandard2.1;net6.0;net7.0;net8.0;net10.0;net11.0</TargetFrameworks>
     <Description>Interfaces for disposal</Description>
     <DocumentationFile>$(OutputPath)\$(TargetFramework)\$(AssemblyName).xml</DocumentationFile>
   </PropertyGroup>
@@ -29,10 +29,16 @@
     </PackageReference>
   </ItemGroup>
     
-  <!-- Microsoft.SourceLink.GitHub 11 brings System.IO.Hashing 11, which warns on the .NET versions before net10.0. -->
+  <!-- Microsoft.SourceLink.GitHub 11 brings System.IO.Hashing 11, which does not support the .NET versions before net10.0, so they get 10.0.
+       System.IO.Hashing 10 does not support net6.0 and net7.0 either, and the older SourceLink 8.0 has a known vulnerability.
+       System.IO.Hashing is only used by the SourceLink build task, so the support warning is turned off for net6.0 and net7.0. -->
   <ItemGroup Condition="$(TargetFramework)=='net6.0' OR $(TargetFramework)=='net7.0' OR $(TargetFramework)=='net8.0'">
     <PackageReference Update="Microsoft.SourceLink.GitHub" Version="10.0.405" />
   </ItemGroup>
+
+  <PropertyGroup Condition="$(TargetFramework)=='net6.0' OR $(TargetFramework)=='net7.0'">
+    <SuppressTfmSupportBuildWarnings>true</SuppressTfmSupportBuildWarnings>
+  </PropertyGroup>
 
   <ItemGroup Condition="$(TargetFramework)=='netstandard1.0'">
     <PackageReference Include="System.Text.RegularExpressions" Version="4.3.1" />
